@@ -50,13 +50,13 @@ class ApiClient {
         response.statusText ||
         `HTTP ${response.status}`;
 
-      //TODO: Handle 401 unauthorized
-      // if (response.status === 401) {
-      //   localStorage.removeItem("authToken");
-      //   if (typeof window !== "undefined") {
-      //     window.location.href = "/login";
-      //   }
-      // }
+      // Handle 401 unauthorized - clear token and redirect to login
+      if (response.status === 401) {
+        localStorage.removeItem("authToken");
+        if (typeof window !== "undefined") {
+          window.location.href = "/login";
+        }
+      }
 
       toast.error(message);
 
